@@ -45,6 +45,8 @@ First complete version. Everything on the story path works and has been checked 
 - The "AI concept" label in the Figma Z9 and Z10 headers is left out: the header's right side is for saving status only.
 - In Part 1, AI drafts all six tissue answers. One is wrong on purpose (adherent yellow slough, 1% – 25%); the hint asks the user to change it to 26% – 50%, which then appears in the review.
 - On the wound images screen, the second photo's detection is wrong (moist yellow slough). The user corrects it from a menu; the "Please verify" chip then disappears. Confirm is blocked until it is corrected.
-- In Z15b, only 05/02 can be picked (the last visit). The other photos explain this in a toast.
+- In Z15b, only 05/02 can be picked (the last visit). The other photos explain this in a toast. The "With this photo" box has a fixed height, with an empty state, so the buttons never move.
+- Exposed structure is left out (Summary row, wizard step and review line) because it repeats the Appearance input. The tabs still list it, as the app's own navigation.
+- The wizard has four progress segments, as in the case study video: three decisions, then the review.
 - Wound photos are the blurred images from the Figma file; wizard photos are the gradient placeholders from Figma.
 - Copy is taken from Figma as it is, including the two AI notes in Part 1.

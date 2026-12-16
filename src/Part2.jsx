@@ -151,7 +151,7 @@ export const WIZ = {
   Z15b: { n: 1, fill: 1 },
   Z16: { n: 2, fill: 2 },
   Z17: { n: 3, fill: 3 },
-  Z19: { n: 'review', fill: 3 },
+  Z19: { n: 'review', fill: 4 },
 }
 
 export function Progress({ step }) {
@@ -159,10 +159,10 @@ export function Progress({ step }) {
   return (
     <div className="progress">
       <div className="progress-label">
-        Before you e-sign · {w.n === 'review' ? <RollText value="review" /> : <>step <RollText value={w.n} className="num" /> of 3</>}
+        Before you e-sign · {w.n === 'review' ? <RollText value="review" /> : <>step <RollText value={w.n} className="num" /> of 4</>}
       </div>
       <div className="segments">
-        {[1, 2, 3].map((i) => (
+        {[1, 2, 3, 4].map((i) => (
           <motion.span
             key={i}
             className="seg"
@@ -258,20 +258,26 @@ export function Z15b({ pick, setPick, onUse, onInactive, toast }) {
           )
         })}
       </div>
-      <AnimatePresence>
-        {pick === '05/02' && (
-          <motion.div
-            className="preview"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-          >
-            <b>With this photo</b>
-            <p>On 05/02:<br />Wound area: 3.6 cm²</p>
-            <p>On 12/02 (Today):<br />Wound area: 3.2 cm² today (down 11%)</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className="preview" aria-live="polite">
+        <b>With this photo</b>
+        <AnimatePresence mode="wait" initial={false}>
+          {pick === '05/02' ? (
+            <motion.div
+              key="filled"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+            >
+              <p>On 05/02:<br />Wound area: 3.6 cm²</p>
+              <p>On 12/02 (Today):<br />Wound area: 3.2 cm² today (down 11%)</p>
+            </motion.div>
+          ) : (
+            <motion.p key="empty" className="preview-empty" exit={{ opacity: 0, transition: { duration: 0.15 } }}>
+              Pick a photo to see how the wound changed.
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
       <div className="btn-row">
         <Button variant="primary" onClick={() => (pick ? onUse() : toast('Pick a photo first.'))}>Use this photo</Button>
         <Button variant="outline" inactive onInactive={onInactive}>Cancel</Button>
