@@ -32,7 +32,7 @@ Opened on its own (not in an iframe), it uses a dark background instead.
 Part 1, AI assistant: Switch to AI → listening → AI-drafted answers (fix one, confirm) → wound images (correct the flagged detection, confirm).
 Part 2, agent: Summary → Draft with agent → the run → photo match (pick another photo) → dressing conflict → Appearance gap → review → submit → end card → Start again.
 
-Buttons off this path show "Not part of this demo." After a wrong tap, the next thing to tap pulses twice with a lavender ring (#8F7CF0). "Skip to the agent →" jumps to Part 2; "← Back to the AI assistant" restarts Part 1.
+Buttons off this path show "Not part of this demo." After a wrong tap, the next thing to tap pulses twice with a lavender ring (#8F7CF0), or a white one on the dark agent snackbar. "Skip to the agent →" jumps to Part 2; "← Back to the AI assistant" restarts Part 1.
 
 ## Status
 
