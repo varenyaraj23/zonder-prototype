@@ -19,12 +19,11 @@ const HINTS = {
   Z15b: 'Pick 05/02, the last visit. The agent recalculates.',
   Z16: 'Two sources disagree. The clinician decides.',
   Z17: 'Not every field matters at every visit.',
-  Z18: 'Not every field matters at every visit.',
   Z19: 'Every line traces back to a source. Submit when it’s right.',
   END: 'That’s the whole visit. Start again to try a different choice.',
 }
 
-const WIZARD = ['Z15', 'Z15b', 'Z16', 'Z17', 'Z18', 'Z19']
+const WIZARD = ['Z15', 'Z15b', 'Z16', 'Z17', 'Z19']
 const PART1 = ['P1', 'P2', 'P3', 'P4']
 
 function freshAnswers() {
@@ -170,9 +169,7 @@ export default function App() {
       case 'Z16':
         return <Z16 dressing={dressing} setDressing={setDressing} onConfirm={() => go('Z17')} onInactive={inactive} toast={toast} />
       case 'Z17':
-        return <ZGap field="Appearance" onSkip={() => go('Z18')} onInactive={inactive} />
-      case 'Z18':
-        return <ZGap field="Exposed structure" onSkip={() => go('Z19')} onInactive={inactive} />
+        return <ZGap field="Appearance" onSkip={() => go('Z19')} onInactive={inactive} />
       case 'Z19':
         return <Z19 tissueLine={tissueLine} dressing={dressing} onSubmit={() => go('END', 'fade')} onInactive={inactive} />
       default:

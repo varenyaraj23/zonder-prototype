@@ -195,6 +195,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .si { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .si-working-wrap { position: relative; width: 20px; height: 20px; display: inline-block; }
 .si-working-wrap svg { position: absolute; inset: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { position: absolute; inset: 0; display: block; animation: spin 1.5s linear infinite; transform-origin: 50% 50%; }
+.spin svg { display: block; }
 .si-dot { position: absolute; left: 7px; top: 7px; width: 6px; height: 6px; border-radius: 3px; background: #a99cf6; }
 
 /* Rolling text */
@@ -208,7 +211,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* ---------- Wizard ---------- */
 .progress { margin-bottom: 22px; }
 .progress-label { font-size: 14px; font-weight: 500; color: #555; margin-bottom: 10px; display: flex; gap: 4px; align-items: baseline; }
-.segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-right: -6px; }
+.segments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-right: -6px; }
 .seg { height: 4px; border-radius: 2px; background: #dcdef8; }
 .slide-area { position: relative; overflow: hidden; margin-right: -6px; }
 .slide { width: 100%; }
@@ -272,4 +275,5 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0.01ms !important; }
+  .spin { animation-duration: 3s; }
 }

@@ -30,7 +30,7 @@ Opened on its own (not in an iframe), it uses a dark background instead.
 ## The story path
 
 Part 1, AI assistant: Switch to AI → listening → AI-drafted answers (fix one, confirm) → wound images (correct the flagged detection, confirm).
-Part 2, agent: Summary → Draft with agent → the run → photo match (pick another photo) → dressing conflict → Appearance gap → Exposed structure gap → review → submit → end card → Start again.
+Part 2, agent: Summary → Draft with agent → the run → photo match (pick another photo) → dressing conflict → Appearance gap → review → submit → end card → Start again.
 
 Buttons off this path show "Not part of this demo."
 

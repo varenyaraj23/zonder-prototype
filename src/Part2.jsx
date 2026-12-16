@@ -17,7 +17,6 @@ export function SummaryList({ tissueConfirmed, onInactive }) {
       ? { label: 'Characteristics of tissue', value: '6 answers', pill: <Pill kind="teal">AI draft • Confirmed</Pill> }
       : { label: 'Characteristics of tissue', value: '6 answers', pill: <Pill kind="red-outline">AI draft • Unconfirmed</Pill>, action: 'Check' },
     { label: 'Appearance', pill: <Pill kind="red">Not captured • Missing</Pill>, action: 'Fill in', missing: true },
-    { label: 'Exposed structure', pill: <Pill kind="red">Not captured • Missing</Pill>, action: 'Fill in', missing: true },
   ]
   return (
     <div>
@@ -67,9 +66,11 @@ function StepIcon({ status }) {
           )}
           {status === 'working' && (
             <span className="si-working-wrap">
-              <motion.svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}>
-                <circle cx="10" cy="10" r="8.5" stroke="#A99CF6" strokeWidth="2" fill="none" strokeDasharray="3 3" />
-              </motion.svg>
+              <span className="spin">
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.5" stroke="#A99CF6" strokeWidth="2" fill="none" strokeDasharray="3 3" />
+                </svg>
+              </span>
               <span className="si-dot" />
             </span>
           )}
@@ -150,8 +151,7 @@ export const WIZ = {
   Z15b: { n: 1, fill: 1 },
   Z16: { n: 2, fill: 2 },
   Z17: { n: 3, fill: 3 },
-  Z18: { n: 4, fill: 4 },
-  Z19: { n: 'review', fill: 4 },
+  Z19: { n: 'review', fill: 3 },
 }
 
 export function Progress({ step }) {
@@ -159,10 +159,10 @@ export function Progress({ step }) {
   return (
     <div className="progress">
       <div className="progress-label">
-        Before you e-sign · {w.n === 'review' ? <RollText value="review" /> : <>step <RollText value={w.n} className="num" /> of 4</>}
+        Before you e-sign · {w.n === 'review' ? <RollText value="review" /> : <>step <RollText value={w.n} className="num" /> of 3</>}
       </div>
       <div className="segments">
-        {[1, 2, 3, 4].map((i) => (
+        {[1, 2, 3].map((i) => (
           <motion.span
             key={i}
             className="seg"
@@ -379,7 +379,6 @@ export function Z19({ tissueLine, dressing, onSubmit, onInactive }) {
           <L k="Tissue">{tissueLine}</L>
           <L k="Dressing change">{dressing === '2days' ? 'Every 2 days (from the care plan)' : 'Daily (from today’s recording)'}</L>
           <L k="Appearance" muted>Not needed</L>
-          <L k="Exposed structure" muted>Not needed</L>
         </Sec>
         <Sec title="Progress since last visit">
           <span className="seam-pill">Agent draft · photo match confirmed by you</span>
