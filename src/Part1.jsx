@@ -202,7 +202,7 @@ export function WoundImages({ photo2, setPhoto2, confirmed, onConfirm, onInactiv
                             type="button"
                             role="option"
                             aria-selected={d === c.value}
-                            className={`${d === c.value ? 'sel' : ''} ${hotDetect && d === 'Adherent yellow slough' ? 'hot hot-inset' : ''}`}
+                            className={`${d === c.value ? 'sel' : ''} ${hotDetect && d === 'Adherent yellow slough' ? `${hotDetect} hot-inset` : ''}`}
                             onClick={() => {
                               setPhoto2({ value: d, verified: true })
                               setMenuOpen(false)

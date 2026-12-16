@@ -285,7 +285,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   70% { box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0); }
   100% { box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0); }
 }
-.hot { animation: hot-pulse 1.6s ease-out infinite; position: relative; z-index: 1; }
+.hot { animation: hot-pulse 1.6s ease-out 2; position: relative; z-index: 1; }
 .hot.hot-inset { animation-name: hot-pulse-inset; }
 
 @media (prefers-reduced-motion: reduce) {

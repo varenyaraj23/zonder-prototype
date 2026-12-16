@@ -58,7 +58,9 @@ export default function App() {
   const [dressing, setDressing] = useState(null)
   const [toastMsg, setToastMsg] = useState(null)
   const [dir, setDir] = useState('slide')
+  const [flash, setFlash] = useState(0)
 
+  const flashTimer = useRef(null)
   const timers = useRef([])
   const toastTimer = useRef(null)
   const scrollRef = useRef(null)
@@ -160,6 +162,21 @@ export default function App() {
     }
   })()
 
+  // A wrong tap (any other control) makes the next target pulse twice, then it stops.
+  const onScreenClick = (e) => {
+    if (!hot) return
+    const ctl = e.target.closest('button, [role="radio"], [role="option"]')
+    if (!ctl || ctl.closest('.hot-target')) return
+    clearTimeout(flashTimer.current)
+    setFlash(0)
+    requestAnimationFrame(() => setFlash(Date.now()))
+    flashTimer.current = setTimeout(() => setFlash(0), 3300)
+  }
+  useEffect(() => {
+    clearTimeout(flashTimer.current)
+    setFlash(0)
+  }, [hot])
+
   const ays = answers.ays.user || answers.ays.ai
   const tissueLine = `Adherent yellow slough ${ays.replace('% – ', ' to ').replace('None', 'none')}`
 
@@ -196,7 +213,7 @@ export default function App() {
   }
 
   return (
-    <HotContext.Provider value={hot}>
+    <HotContext.Provider value={{ id: hot, flash: !!flash }}>
     <div className={`viewport ${embedded ? 'embedded' : 'standalone'}`}>
       <div className="stage" style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
         {/* Above the iPad: which part of the visit, and a shortcut to the agent */}
@@ -224,7 +241,7 @@ export default function App() {
           <span className="ipad-btn b1" /><span className="ipad-btn b2" /><span className="ipad-btn b3" />
           <span className="speaker" />
           <span className="home" />
-          <div className="screen">
+          <div className="screen" onClickCapture={onScreenClick}>
             <AppHeader status={status} onInactive={inactive} />
             <PatientHeader onInactive={inactive} />
             <Tabs active={activeTab} onInactive={inactive} />

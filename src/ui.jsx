@@ -1,11 +1,12 @@
 import React, { createContext, useContext } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 
-export const HotContext = createContext(null)
-/* Returns 'hot' when this element is the one the reader should tap next. */
+export const HotContext = createContext({ id: null, flash: false })
+/* Marks the element the reader should tap next. It only pulses ('hot') after a wrong tap. */
 export function useHot(id) {
-  const hot = useContext(HotContext)
-  return id && hot === id ? 'hot' : ''
+  const { id: hotId, flash } = useContext(HotContext)
+  if (!id || hotId !== id) return ''
+  return flash ? 'hot-target hot' : 'hot-target'
 }
 
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
