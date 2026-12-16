@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
-import { Button, RollText, WorkingDots, EASE_OUT_EXPO, EASE_OUT_BACK } from './ui.jsx'
+import { Button, RollText, WorkingDots, useHot, EASE_OUT_EXPO, EASE_OUT_BACK } from './ui.jsx'
 
 /* ---------- Z9 and Z10: summary list ---------- */
 
@@ -85,6 +85,7 @@ function StepIcon({ status }) {
 
 export function AgentBar({ mode, steps, onDraft, onStop, onInactive }) {
   const reduce = useReducedMotion()
+  const hotDraft = useHot('draft')
   const working = steps.indexOf('working')
   const current = working === -1 ? steps.filter((s) => s === 'done').length || 1 : working + 1
   const height = mode === 'running' ? 189 : 80
@@ -106,7 +107,7 @@ export function AgentBar({ mode, steps, onDraft, onStop, onInactive }) {
                   <div className="bar-sub">Nothing is saved until you e-sign.</div>
                 </div>
                 <button type="button" className="btn btn-ghost-light" onClick={onInactive}><span>Not now</span></button>
-                <button type="button" className="btn btn-white" onClick={onDraft}><span>Draft with agent</span></button>
+                <button type="button" className={`btn btn-white ${hotDraft}`} onClick={onDraft}><span>Draft with agent</span></button>
               </motion.div>
             ) : (
               <motion.div key="running" className="bar-running" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.25, duration: 0.3 } }} exit={{ opacity: 0 }}>
@@ -217,7 +218,7 @@ export function Z15({ onNo, onInactive }) {
       </div>
       <div className="btn-row">
         <Button variant="primary" inactive onInactive={onInactive}>Yes, same wound</Button>
-        <Button variant="outline" onClick={onNo}>No, pick another photo</Button>
+        <Button variant="outline" onClick={onNo} hotId="no-photo">No, pick another photo</Button>
       </div>
       <WizNav back="Back" onInactive={onInactive} />
     </div>
@@ -226,6 +227,7 @@ export function Z15({ onNo, onInactive }) {
 
 export function Z15b({ pick, setPick, onUse, onInactive, toast }) {
   const reduce = useReducedMotion()
+  const hotPick = useHot('pick-0502')
   const opts = [
     { id: '22/01', tone: 2 },
     { id: '29/01', tone: 2 },
@@ -244,7 +246,7 @@ export function Z15b({ pick, setPick, onUse, onInactive, toast }) {
               type="button"
               role="radio"
               aria-checked={sel}
-              className={`pick ${sel ? 'sel' : ''}`}
+              className={`pick ${sel ? 'sel' : ''} ${o.id === '05/02' ? hotPick : ''}`}
               animate={sel && !reduce ? { scale: [0.97, 1] } : { scale: 1 }}
               transition={{ duration: 0.4, ease: EASE_OUT_BACK }}
               onClick={() => (o.id === '05/02' ? setPick(o.id) : toast('Not part of this demo. Pick 05/02, the last visit.'))}
@@ -279,7 +281,7 @@ export function Z15b({ pick, setPick, onUse, onInactive, toast }) {
         </AnimatePresence>
       </div>
       <div className="btn-row">
-        <Button variant="primary" onClick={() => (pick ? onUse() : toast('Pick a photo first.'))}>Use this photo</Button>
+        <Button variant="primary" onClick={() => (pick ? onUse() : toast('Pick a photo first.'))} hotId="use-photo">Use this photo</Button>
         <Button variant="outline" inactive onInactive={onInactive}>Cancel</Button>
       </div>
       <div className="wiz-nav end">
@@ -291,6 +293,7 @@ export function Z15b({ pick, setPick, onUse, onInactive, toast }) {
 
 export function Z16({ dressing, setDressing, onConfirm, onInactive, toast }) {
   const reduce = useReducedMotion()
+  const hotOpts = useHot('dressing-opts')
   const opts = [
     { id: 'daily', title: 'Daily', src: 'Today’s recording · 03:12', quote: '“I’ve been changing it every day.”' },
     { id: '2days', title: 'Every 2 days', src: 'Care plan · 05/02', quote: 'Dressing change every 2 days.' },
@@ -308,7 +311,7 @@ export function Z16({ dressing, setDressing, onConfirm, onInactive, toast }) {
               type="button"
               role="radio"
               aria-checked={sel}
-              className={`src-opt ${sel ? 'sel' : ''}`}
+              className={`src-opt ${sel ? 'sel' : ''} ${hotOpts}`}
               animate={sel && !reduce ? { scale: [0.97, 1] } : { scale: 1 }}
               transition={{ duration: 0.4, ease: EASE_OUT_BACK }}
               onClick={() => setDressing(o.id)}
@@ -324,7 +327,7 @@ export function Z16({ dressing, setDressing, onConfirm, onInactive, toast }) {
         })}
       </div>
       <div className="btn-row">
-        <Button variant="primary" onClick={() => (dressing ? onConfirm() : toast('Pick one first.'))}>Confirm</Button>
+        <Button variant="primary" onClick={() => (dressing ? onConfirm() : toast('Pick one first.'))} hotId="confirm-dressing">Confirm</Button>
       </div>
       <WizNav onInactive={onInactive} />
     </div>
@@ -338,7 +341,7 @@ export function ZGap({ field, onSkip, onInactive }) {
       <p className="q-sub">Fill it in now, or skip it. If you skip, the summary will say &ldquo;{field}: not needed&rdquo;.</p>
       <div className="btn-row">
         <Button variant="primary" inactive onInactive={onInactive}>Fill in {field}</Button>
-        <Button variant="outline" onClick={onSkip}>Skip, mark not needed</Button>
+        <Button variant="outline" onClick={onSkip} hotId="skip-gap">Skip, mark not needed</Button>
       </div>
       <WizNav skip={false} onInactive={onInactive} />
     </div>
@@ -393,7 +396,7 @@ export function Z19({ tissueLine, dressing, onSubmit, onInactive }) {
         </Sec>
       </div>
       <div className="btn-row">
-        <Button variant="primary" onClick={onSubmit}>Submit summary for e-sign</Button>
+        <Button variant="primary" onClick={onSubmit} hotId="submit">Submit summary for e-sign</Button>
         <Button variant="outline" inactive onInactive={onInactive}>Discard agent draft</Button>
       </div>
       <div className="wiz-nav">
@@ -416,7 +419,7 @@ export function EndCard({ onRestart }) {
       <h3 className="end-title">That&rsquo;s one visit.</h3>
       <p className="end-body">AI drafted, the agent assembled, and you decided every step.</p>
       <p className="end-note">Simulated: nothing was saved.</p>
-      <Button variant="primary" onClick={onRestart}>Start again</Button>
+      <Button variant="primary" onClick={onRestart} hotId="restart">Start again</Button>
     </motion.div>
   )
 }

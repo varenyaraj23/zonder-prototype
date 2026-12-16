@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
-import { Button, IconClose, IconSparkle, IconMic, IconCheckCircle, IconChevronRight, IconUpload } from './ui.jsx'
+import { Button, useHot, IconClose, IconSparkle, IconMic, IconCheckCircle, IconChevronRight, IconUpload } from './ui.jsx'
 
 export const OPTIONS = ['None', '1% – 25%', '26% – 50%', '51% – 75%', '76% – 100%']
 
@@ -36,12 +36,14 @@ export function Fab({ children, onInactive }) {
 /* P1 and P3: Characteristics of tissue, before AI and with AI-drafted answers. */
 export function TissueForm({ mode, answers, confirmed, onPick, onConfirm, onSwitchToAI, onInactive, toast }) {
   const drafted = mode === 'drafted'
+  const hotSwitch = useHot('switch')
+  const hotTarget = useHot('opt-ays-26')
   return (
     <div className="screen-pad">
       {mode === 'empty' ? (
         <div className="ai-banner">
           <span>You can also record this visit and let AI draft it</span>
-          <button type="button" className="btn btn-outline-strong switch-ai" onClick={onSwitchToAI}>
+          <button type="button" className={`btn btn-outline-strong switch-ai ${hotSwitch}`} onClick={onSwitchToAI}>
             <span>Switch to AI</span>
             <IconSparkle size={18} />
           </button>
@@ -54,7 +56,7 @@ export function TissueForm({ mode, answers, confirmed, onPick, onConfirm, onSwit
       <div className="title-row">
         <h2 className="h-title">Characteristics of tissue</h2>
         {drafted && (
-          <Button variant="primary" icon={<IconCheckCircle size={22} />} onClick={onConfirm} className="confirm-btn">
+          <Button variant="primary" icon={<IconCheckCircle size={22} />} onClick={onConfirm} className="confirm-btn" hotId="confirm-tissue">
             Confirm
           </Button>
         )}
@@ -78,7 +80,7 @@ export function TissueForm({ mode, answers, confirmed, onPick, onConfirm, onSwit
                   <button
                     key={opt}
                     type="button"
-                    className={`opt ${filled ? 'filled' : ''} ${isDraft ? 'draft' : ''}`}
+                    className={`opt ${filled ? 'filled' : ''} ${isDraft ? 'draft' : ''} ${g.id === 'ays' && opt === '26% – 50%' ? hotTarget : ''}`}
                     aria-pressed={filled}
                     aria-label={`${g.label}: ${opt}${isDraft ? ', drafted by AI' : ''}`}
                     onClick={() => (drafted && !confirmed ? onPick(g.id, opt) : drafted ? undefined : toast('In this demo, let AI draft the answers first.'))}
@@ -124,7 +126,7 @@ export function Listening({ onFinished, onInactive }) {
       <h2 className="listen-title">Listening to the visit</h2>
       <p className="listen-sub">Nothing is saved yet. Ask me to pause anytime.</p>
       <div className="listen-timer" aria-label={`Recording time ${mm} minutes ${ss} seconds`}>{mm}:{ss}</div>
-      <Button variant="primary" icon={<IconCheckCircle size={22} />} onClick={onFinished} className="finished-btn">
+      <Button variant="primary" icon={<IconCheckCircle size={22} />} onClick={onFinished} className="finished-btn" hotId="finished">
         Finished
       </Button>
       <button type="button" className="text-btn blue" onClick={onInactive}>Pause</button>
@@ -136,6 +138,7 @@ export function Listening({ onFinished, onInactive }) {
 /* P4: Wound images, with one detection flagged for the clinician to verify. */
 export function WoundImages({ photo2, setPhoto2, confirmed, onConfirm, onInactive, toast }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const hotDetect = useHot('detect')
   const cards = [
     { id: 1, src: '/img/wound-photo-1.jpg', value: 'Adherent yellow slough', flagged: false },
     { id: 2, src: '/img/wound-photo-2.jpg', value: photo2.value, flagged: !photo2.verified },
@@ -152,7 +155,7 @@ export function WoundImages({ photo2, setPhoto2, confirmed, onConfirm, onInactiv
       <AINote>AI analysed these photos — review each detection before confirming.</AINote>
       <div className="title-row">
         <h2 className="h-title">Wound images</h2>
-        <Button variant="primary" icon={<IconCheckCircle size={22} />} onClick={tryConfirm} className="confirm-btn">
+        <Button variant="primary" icon={<IconCheckCircle size={22} />} onClick={tryConfirm} className="confirm-btn" hotId="confirm-images">
           Confirm
         </Button>
       </div>
@@ -173,7 +176,7 @@ export function WoundImages({ photo2, setPhoto2, confirmed, onConfirm, onInactiv
               <div className="field-wrap">
                 <button
                   type="button"
-                  className={`field ${menuOpen ? 'focus' : ''}`}
+                  className={`field ${menuOpen ? 'focus' : hotDetect}`}
                   aria-haspopup="listbox"
                   aria-expanded={menuOpen}
                   onClick={() => (confirmed ? undefined : setMenuOpen((o) => !o))}
@@ -199,7 +202,7 @@ export function WoundImages({ photo2, setPhoto2, confirmed, onConfirm, onInactiv
                             type="button"
                             role="option"
                             aria-selected={d === c.value}
-                            className={d === c.value ? 'sel' : ''}
+                            className={`${d === c.value ? 'sel' : ''} ${hotDetect && d === 'Adherent yellow slough' ? 'hot hot-inset' : ''}`}
                             onClick={() => {
                               setPhoto2({ value: d, verified: true })
                               setMenuOpen(false)

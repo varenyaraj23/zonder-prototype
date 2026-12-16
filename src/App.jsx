@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { AppHeader, PatientHeader, Tabs } from './Chrome.jsx'
 import { TissueForm, Listening, WoundImages, Fab, TISSUE_GROUPS } from './Part1.jsx'
 import { SummaryList, AgentBar, Progress, Z15, Z15b, Z16, ZGap, Z19, EndCard, WIZ } from './Part2.jsx'
-import { Toast, EASE_OUT_EXPO } from './ui.jsx'
+import { Toast, HotContext, EASE_OUT_EXPO } from './ui.jsx'
 
 const STAGE_W = 862
 const STAGE_H = 1372
@@ -19,7 +19,7 @@ const HINTS = {
   Z15b: 'Pick 05/02, the last visit. The agent recalculates.',
   Z16: 'Two sources disagree. The clinician decides.',
   Z17: 'Not every field matters at every visit.',
-  Z19: 'Every line traces back to a source. Submit when it’s right.',
+  Z19: 'Every line traces back to a source. Scroll down and submit when it’s right.',
   END: 'That’s the whole visit. Start again to try a different choice.',
 }
 
@@ -142,6 +142,24 @@ export default function App() {
     go('P1', 'fade')
   }
 
+  /* The one thing to tap next gets a pulsing ring. */
+  const hot = (() => {
+    switch (screen) {
+      case 'P1': return 'switch'
+      case 'P2': return 'finished'
+      case 'P3': return tissueConfirmed ? null : answers.ays.user !== '26% – 50%' ? 'opt-ays-26' : 'confirm-tissue'
+      case 'P4': return imagesConfirmed ? null : !photo2.verified ? 'detect' : 'confirm-images'
+      case 'Z9': return 'draft'
+      case 'Z15': return 'no-photo'
+      case 'Z15b': return pick ? 'use-photo' : 'pick-0502'
+      case 'Z16': return dressing ? 'confirm-dressing' : 'dressing-opts'
+      case 'Z17': return 'skip-gap'
+      case 'Z19': return 'submit'
+      case 'END': return 'restart'
+      default: return null
+    }
+  })()
+
   const ays = answers.ays.user || answers.ays.ai
   const tissueLine = `Adherent yellow slough ${ays.replace('% – ', ' to ').replace('None', 'none')}`
 
@@ -178,6 +196,7 @@ export default function App() {
   }
 
   return (
+    <HotContext.Provider value={hot}>
     <div className={`viewport ${embedded ? 'embedded' : 'standalone'}`}>
       <div className="stage" style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
         {/* Above the iPad: which part of the visit, and a shortcut to the agent */}
@@ -187,10 +206,14 @@ export default function App() {
             <span className="part-sep" aria-hidden="true">→</span>
             <span className={`part ${part === 2 ? 'on' : ''}`}>Part 2 · Agent</span>
           </div>
-          <AnimatePresence>
-            {part === 1 && (
-              <motion.button type="button" className="skip-link" onClick={skipToAgent} {...fade}>
+          <AnimatePresence mode="wait" initial={false}>
+            {part === 1 ? (
+              <motion.button key="skip" type="button" className="skip-link" onClick={skipToAgent} {...fade}>
                 Skip to the agent →
+              </motion.button>
+            ) : (
+              <motion.button key="back" type="button" className="skip-link" onClick={restart} {...fade}>
+                ← Back to the AI assistant
               </motion.button>
             )}
           </AnimatePresence>
@@ -272,5 +295,6 @@ export default function App() {
       </div>
       <div className="sr-only" aria-live="polite">{HINTS[screen]}</div>
     </div>
+    </HotContext.Provider>
   )
 }

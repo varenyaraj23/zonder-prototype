@@ -1,5 +1,12 @@
-import React from 'react'
+import React, { createContext, useContext } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
+
+export const HotContext = createContext(null)
+/* Returns 'hot' when this element is the one the reader should tap next. */
+export function useHot(id) {
+  const hot = useContext(HotContext)
+  return id && hot === id ? 'hot' : ''
+}
 
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
 export const EASE_OUT_BACK = [0.34, 1.56, 0.64, 1]
@@ -32,7 +39,8 @@ export const IconUpload = svg(
   <g fill="currentColor"><path d="M4 11h7V4h3v7h7v3h-7v7h-3v-7H4z" /></g>
 )
 
-export function Button({ variant = 'primary', children, className = '', inactive, onInactive, onClick, icon, ...rest }) {
+export function Button({ variant = 'primary', children, className = '', inactive, onInactive, onClick, icon, hotId, ...rest }) {
+  const hot = useHot(hotId)
   const handle = (e) => {
     if (inactive) {
       onInactive && onInactive()
@@ -41,7 +49,7 @@ export function Button({ variant = 'primary', children, className = '', inactive
     onClick && onClick(e)
   }
   return (
-    <button type="button" className={`btn btn-${variant} ${className}`} onClick={handle} {...rest}>
+    <button type="button" className={`btn btn-${variant} ${className} ${hot}`} onClick={handle} {...rest}>
       {icon}
       <span>{children}</span>
     </button>
